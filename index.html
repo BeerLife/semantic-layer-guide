@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Understanding the Semantic Layer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --border: #e8e4dd;
+  --text: #2c2c2c;
+  --text-dim: #6b6560;
+  --navy: #1a2744;
+  --blue: #2d6cb4;
+  --blue-light: #e8f0fa;
+  --green: #1a7a4c;
+  --green-light: #e6f5ee;
+  --amber: #b47a1a;
+  --amber-light: #fdf3e0;
+  --rose: #a33d5c;
+  --rose-light: #fce8ee;
+  --purple: #6c4ea3;
+  --purple-light: #f0ebfa;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, #1a2744 0%, #2d4a7a 100%);
+  color: #fff;
+  padding: 72px 32px 64px;
+  text-align: center;
+}
+.hero h1 { font-family:'Playfair Display',serif; font-size:2.8rem; margin-bottom:14px; font-weight:700; }
+.hero p { font-size:1.15rem; max-width:580px; margin:0 auto; opacity:.85; line-height:1.7; }
+
+.wrap { max-width:860px; margin:0 auto; padding:0 24px; }
+
+/* TABS */
+.tab-bar {
+  display:flex; gap:0; margin:40px auto 0; max-width:860px; padding:0 24px;
+  border-bottom:2px solid var(--border); overflow-x:auto;
+}
+.tab-btn {
+  padding:14px 22px; font-size:.92rem; font-weight:600; background:none; border:none;
+  color:var(--text-dim); cursor:pointer; border-bottom:3px solid transparent;
+  margin-bottom:-2px; white-space:nowrap; transition: all .2s;
+}
+.tab-btn:hover { color:var(--text); }
+.tab-btn.active { color:var(--blue); border-bottom-color:var(--blue); }
+
+.tab-panel { display:none; padding:40px 0 56px; }
+.tab-panel.active { display:block; }
+
+/* SECTION HEADERS */
+.sec-label {
+  display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:1.8px; padding:5px 14px; border-radius:20px; margin-bottom:16px;
+}
+.lb { background:var(--blue-light); color:var(--blue); }
+.lg { background:var(--green-light); color:var(--green); }
+.la { background:var(--amber-light); color:var(--amber); }
+.lr { background:var(--rose-light); color:var(--rose); }
+.lp { background:var(--purple-light); color:var(--purple); }
+
+h2 { font-family:'Playfair Display',serif; font-size:1.85rem; margin-bottom:16px; color:var(--navy); }
+h3 { font-size:1.05rem; font-weight:700; margin:28px 0 10px; color:var(--navy); }
+p { margin-bottom:14px; }
+
+/* CARDS */
+.cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
+.card {
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  padding:22px 24px; box-shadow:var(--shadow);
+}
+.card-icon { font-size:1.6rem; margin-bottom:8px; }
+.card h4 { font-size:.98rem; font-weight:700; margin-bottom:6px; color:var(--navy); }
+.card p { font-size:.88rem; color:var(--text-dim); margin:0; }
+
+/* SCENARIO TOGGLE */
+.scenario-wrap { margin:24px 0; }
+.scenario-tabs { display:flex; gap:8px; margin-bottom:16px; }
+.s-btn {
+  padding:10px 20px; border-radius:8px; border:1px solid var(--border);
+  background:var(--surface); font-size:.88rem; font-weight:600; cursor:pointer;
+  color:var(--text-dim); transition:all .2s;
+}
+.s-btn.active { background:var(--blue); color:#fff; border-color:var(--blue); }
+.scenario { display:none; }
+.scenario.active { display:block; }
+
+.bubble-row { display:flex; gap:12px; align-items:flex-start; margin:14px 0; }
+.bubble-avatar {
+  width:38px; height:38px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; font-size:.82rem; font-weight:700; flex-shrink:0; color:#fff;
+}
+.bubble {
+  background:var(--surface); border:1px solid var(--border); border-radius:12px;
+  padding:12px 18px; font-size:.9rem; box-shadow:var(--shadow); max-width:520px;
+}
+.bubble.ai { background:var(--blue-light); border-color:#c8ddf4; }
+.bubble .label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.8px; margin-bottom:4px; }
+
+/* FLOW */
+.flow { margin:24px 0; }
+.flow-step {
+  display:flex; gap:16px; align-items:flex-start; margin-bottom:0;
+  position:relative; padding-bottom:28px;
+}
+.flow-step:last-child { padding-bottom:0; }
+.flow-step::before {
+  content:''; position:absolute; left:19px; top:40px; bottom:0; width:2px;
+  background:var(--border);
+}
+.flow-step:last-child::before { display:none; }
+.flow-num {
+  width:40px; height:40px; border-radius:50%; background:var(--blue); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-weight:700;
+  font-size:.92rem; flex-shrink:0; z-index:1;
+}
+.flow-content h4 { font-size:.95rem; font-weight:700; margin-bottom:4px; color:var(--navy); }
+.flow-content p { font-size:.88rem; color:var(--text-dim); margin:0; }
+
+/* COMPARISON TABLE */
+.cmp-table { width:100%; border-collapse:collapse; margin:20px 0; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
+.cmp-table th { background:var(--navy); color:#fff; text-align:left; padding:14px 18px; font-size:.82rem; font-weight:600; text-transform:uppercase; letter-spacing:.8px; }
+.cmp-table td { padding:14px 18px; border-top:1px solid var(--border); font-size:.9rem; background:var(--surface); }
+.cmp-table tr:hover td { background:#f5f3ef; }
+.bad { color:var(--rose); }
+.good { color:var(--green); font-weight:600; }
+
+/* DIAGRAM */
+.arch { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px; margin:24px 0; box-shadow:var(--shadow); text-align:center; }
+.arch-tier { margin:8px 0; }
+.arch-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:1.6px; color:var(--text-dim); margin-bottom:8px; }
+.arch-boxes { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.arch-box { padding:10px 22px; border-radius:8px; font-size:.85rem; font-weight:600; }
+.ab1 { background:#e8f0fa; color:var(--blue); border:1px solid #c8ddf4; }
+.ab2 { background:var(--green-light); color:var(--green); border:1px solid #b4e0cc; }
+.ab3 { background:var(--amber-light); color:var(--amber); border:1px solid #f0ddb0; }
+.arch-arrow { font-size:1.3rem; color:var(--border); margin:6px 0; }
+
+/* ACCORDION */
+.acc-item { border:1px solid var(--border); border-radius:var(--radius); margin:10px 0; background:var(--surface); box-shadow:var(--shadow); overflow:hidden; }
+.acc-header {
+  padding:16px 22px; cursor:pointer; display:flex; justify-content:space-between;
+  align-items:center; font-weight:600; font-size:.95rem; color:var(--navy); user-select:none;
+}
+.acc-header:hover { background:#f9f7f4; }
+.acc-chevron { transition:transform .25s; font-size:1.1rem; color:var(--text-dim); }
+.acc-item.open .acc-chevron { transform:rotate(180deg); }
+.acc-body { padding:0 22px 20px; font-size:.9rem; color:var(--text-dim); display:none; }
+.acc-item.open .acc-body { display:block; }
+
+@media(max-width:640px) {
+  .hero h1 { font-size:1.9rem; }
+  .cards { grid-template-columns:1fr; }
+  .tab-btn { padding:12px 14px; font-size:.82rem; }
+  h2 { font-size:1.45rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>The Semantic Layer Explained</h1>
+  <p>A practical guide for business leaders — how one translation layer eliminates conflicting numbers, powers AI reporting, and puts everyone on the same page.</p>
+</div>
+
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" data-tab="problem">The Problem</button>
+  <button class="tab-btn" data-tab="what">What Is It?</button>
+  <button class="tab-btn" data-tab="example">Live Example</button>
+  <button class="tab-btn" data-tab="how">How It's Built</button>
+  <button class="tab-btn" data-tab="action">See It In Action</button>
+  <button class="tab-btn" data-tab="benefits">Benefits</button>
+</div>
+
+<!-- =========== TAB 1: THE PROBLEM =========== -->
+<div class="wrap">
+<div class="tab-panel active" id="tab-problem">
+  <span class="sec-label lr">The Challenge</span>
+  <h2>Same Question, Different Answers</h2>
+  <p>Imagine a mid-size online retailer — let's call them <strong>ShopWave</strong>. Three teams ask what seems like the same question:</p>
+
+  <div class="bubble-row">
+    <div class="bubble-avatar" style="background:var(--blue);">MK</div>
+    <div class="bubble">
+      <div class="label" style="color:var(--blue);">Marketing Team</div>
+      "What was last quarter's <strong>revenue</strong>?"<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">They mean total sales — every transaction, before any adjustments.</span>
+    </div>
+  </div>
+
+  <div class="bubble-row">
+    <div class="bubble-avatar" style="background:var(--green);">FN</div>
+    <div class="bubble">
+      <div class="label" style="color:var(--green);">Finance Team</div>
+      "What was last quarter's <strong>revenue</strong>?"<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">They mean net sales — completed orders only, minus returns and discounts.</span>
+    </div>
+  </div>
+
+  <div class="bubble-row">
+    <div class="bubble-avatar" style="background:var(--purple);">VP</div>
+    <div class="bubble">
+      <div class="label" style="color:var(--purple);">VP of Sales</div>
+      Asks the <strong>AI reporting tool</strong>: "Show me revenue by category."<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">The AI guesses how to pull the data — and accidentally double-counts refunded orders. The number is wrong.</span>
+    </div>
+  </div>
+
+  <h3>The Root Cause</h3>
+  <p>The problem isn't bad data. The data is fine. The problem is that <strong>no one has written down what "revenue" actually means</strong> — which transactions to include, which to exclude, and how to calculate it. Every team, every dashboard, and every AI tool is interpreting it differently.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🔀</div>
+      <h4>Conflicting Numbers</h4>
+      <p>The board deck says $4.2M, the finance report says $3.8M, and the AI chatbot says $4.5M. Trust erodes.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <h4>AI Gets It Wrong</h4>
+      <p>Without clear definitions, AI tools guess at formulas and data relationships — often incorrectly.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐌</div>
+      <h4>Slow Answers</h4>
+      <p>Every new question becomes a ticket to the data team. Days pass before anyone gets an answer.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔁</div>
+      <h4>Duplicated Work</h4>
+      <p>Analysts in different departments rebuild the same calculations from scratch, each slightly differently.</p>
+    </div>
+  </div>
+</div>
+
+<!-- =========== TAB 2: WHAT IS IT =========== -->
+<div class="tab-panel" id="tab-what">
+  <span class="sec-label lb">The Concept</span>
+  <h2>A Shared Business Dictionary for Your Data</h2>
+  <p>A <strong>semantic layer</strong> is a translation layer that sits between your raw data and everyone who uses it — dashboards, AI tools, analysts, and business users. Think of it as an <strong>official company glossary</strong> that defines every business term in one place.</p>
+
+  <div class="cards" style="margin:28px 0;">
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h4>It defines metrics</h4>
+      <p>"Net Revenue" = total sales from completed orders, after discounts. Period. One formula, used everywhere.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏷️</div>
+      <h4>It names things clearly</h4>
+      <p>Raw data column "cat_name" becomes "Product Category." Everyone speaks the same language.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔗</div>
+      <h4>It maps relationships</h4>
+      <p>It knows that orders connect to products connect to categories — so AI and dashboards don't have to guess.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🛡️</div>
+      <h4>It governs access</h4>
+      <p>Change a definition once, and every report, dashboard, and AI answer updates automatically.</p>
+    </div>
+  </div>
+
+  <h3>An Everyday Analogy</h3>
+  <p>Imagine your company's data is a giant warehouse full of parts. Without a semantic layer, every employee walks into the warehouse and has to figure out where things are, what they're called, and how they fit together. With a semantic layer, they get a <strong>well-organized catalog</strong> — item names, descriptions, and assembly instructions — so they can find and use what they need without wandering the aisles.</p>
+
+  <div class="arch">
+    <div class="arch-tier">
+      <div class="arch-label">Your Raw Data (the warehouse)</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab1">Orders Table</div>
+        <div class="arch-box ab1">Products Table</div>
+        <div class="arch-box ab1">Customers Table</div>
+      </div>
+    </div>
+    <div class="arch-arrow">⬇</div>
+    <div class="arch-tier">
+      <div class="arch-label">Semantic Layer (the catalog)</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab2" style="min-width:340px;">Business Definitions · Relationships · Metric Formulas</div>
+      </div>
+    </div>
+    <div class="arch-arrow">⬇</div>
+    <div class="arch-tier">
+      <div class="arch-label">Everyone Who Needs Answers</div>
+      <div class="arch-boxes">
+        <div class="arch-box ab3">AI Chatbot</div>
+        <div class="arch-box ab3">Dashboards</div>
+        <div class="arch-box ab3">Spreadsheets</div>
+        <div class="arch-box ab3">Executives</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========== TAB 3: LIVE EXAMPLE =========== -->
+<div class="tab-panel" id="tab-example">
+  <span class="sec-label lg">ShopWave Example</span>
+  <h2>What ShopWave's Data Looks Like</h2>
+  <p>ShopWave tracks four types of business information. In the database they're stored as raw tables with short, technical column names. The semantic layer translates them into business language.</p>
+
+  <div class="acc-item open">
+    <div class="acc-header">📦 Orders <span class="acc-chevron">▾</span></div>
+    <div class="acc-body">
+      <p>Every purchase a customer makes. Key information: order date, order status (completed, returned, or cancelled), discount applied, and shipping fee.</p>
+    </div>
+  </div>
+  <div class="acc-item">
+    <div class="acc-header">🛒 Order Line Items <span class="acc-chevron">▾</span></div>
+    <div class="acc-body">
+      <p>The individual products within each order. Tracks which product was bought, how many units, and the price per unit.</p>
+    </div>
+  </div>
+  <div class="acc-item">
+    <div class="acc-header">🏷️ Products <span class="acc-chevron">▾</span></div>
+    <div class="acc-body">
+      <p>The product catalog — name, which category it belongs to, and the company's cost to acquire the item.</p>
+    </div>
+  </div>
+  <div class="acc-item">
+    <div class="acc-header">📂 Categories <span class="acc-chevron">▾</span></div>
+    <div class="acc-body">
+      <p>Top-level product groupings: Electronics, Clothing, Home Goods, etc.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:32px;">Dimensions — The "Group By" Labels</h3>
+  <p>Dimensions are the ways you want to <strong>slice and view</strong> your data. The semantic layer gives each one a clear business name:</p>
+  <table class="cmp-table">
+    <tr><th>Business Name</th><th>What It Means</th></tr>
+    <tr><td>Order Date</td><td>The calendar date a purchase was placed</td></tr>
+    <tr><td>Order Month</td><td>Rolled up to the month level for trend views</td></tr>
+    <tr><td>Order Status</td><td>Completed, returned, or cancelled</td></tr>
+    <tr><td>Product Name</td><td>The display name of the product</td></tr>
+    <tr><td>Product Category</td><td>Electronics, Clothing, Home Goods, etc.</td></tr>
+  </table>
+
+  <h3>Metrics — The Official Formulas</h3>
+  <p>Each metric is defined <strong>once</strong> with an agreed-upon formula. This is the heart of the semantic layer.</p>
+  <table class="cmp-table">
+    <tr><th>Metric</th><th>Business Definition</th></tr>
+    <tr><td><strong>Gross Revenue</strong></td><td>Total sales across all orders — before any discounts or returns.</td></tr>
+    <tr><td><strong>Net Revenue</strong></td><td>Sales from <em>completed orders only</em>, minus discounts. This is the "real" topline.</td></tr>
+    <tr><td><strong>Total Orders</strong></td><td>Count of distinct completed orders.</td></tr>
+    <tr><td><strong>Avg Order Value</strong></td><td>Net Revenue ÷ Total Orders.</td></tr>
+    <tr><td><strong>Return Rate</strong></td><td>Percentage of orders with a "returned" status.</td></tr>
+    <tr><td><strong>Gross Margin</strong></td><td>How much profit remains after product cost, as a percentage of Net Revenue.</td></tr>
+  </table>
+</div>
+
+<!-- =========== TAB 4: HOW IT'S BUILT =========== -->
+<div class="tab-panel" id="tab-how">
+  <span class="sec-label la">Build Process</span>
+  <h2>How Do You Create a Semantic Layer?</h2>
+  <p>Building a semantic layer is a collaborative process between business stakeholders and the data team. Here are the five key steps:</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <h4>Agree on Business Terms</h4>
+        <p>Get Marketing, Finance, Sales, and leadership in a room. Agree: what does "revenue" mean? What about "active customer"? Document every term in plain English.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <h4>Map Terms to Data</h4>
+        <p>The data team connects each agreed business term to the actual tables and columns in the database. "Net Revenue" maps to a specific calculation on specific tables.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <h4>Define Relationships</h4>
+        <p>Spell out how data connects: orders contain line items, line items reference products, products belong to categories. This is recorded once so no one has to figure it out again.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <h4>Configure the Semantic Layer Tool</h4>
+        <p>The data team enters the definitions into a semantic layer platform (popular options include Looker, dbt, Cube, or AtScale). Think of this as publishing the official catalog.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <h4>Connect Consumers</h4>
+        <p>Dashboards, AI chatbots, spreadsheet add-ins, and analyst tools are all pointed at the semantic layer instead of directly at the database. Now everyone draws from the same definitions.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px;background:var(--amber-light);border-color:#f0ddb0;">
+    <h4>💡 Key Point for Leaders</h4>
+    <p style="color:var(--text);">The technical setup is handled by your data team. <strong>Your role</strong> is Step 1 — owning the business definitions. The semantic layer is only as good as the agreements behind it.</p>
+  </div>
+</div>
+
+<!-- =========== TAB 5: SEE IT IN ACTION =========== -->
+<div class="tab-panel" id="tab-action">
+  <span class="sec-label lp">In Action</span>
+  <h2>How Different People Use It</h2>
+  <p>Click a scenario to see how the semantic layer changes the experience for each role:</p>
+
+  <div class="scenario-wrap">
+    <div class="scenario-tabs">
+      <button class="s-btn active" data-s="s1">VP asks AI</button>
+      <button class="s-btn" data-s="s2">Analyst pulls a report</button>
+      <button class="s-btn" data-s="s3">Dashboard</button>
+    </div>
+
+    <div class="scenario active" id="s1">
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--purple);">VP</div>
+        <div class="bubble">
+          "Show me net revenue by product category for Q4."
+        </div>
+      </div>
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--blue);">AI</div>
+        <div class="bubble ai">
+          <div class="label" style="color:var(--blue);">AI Reporting Assistant</div>
+          The AI reads the semantic layer and knows:<br>
+          ✅ "Net Revenue" = completed orders, minus discounts<br>
+          ✅ "Product Category" = the top-level grouping<br>
+          ✅ How to properly connect orders → items → products → categories<br><br>
+          It returns the correct, trusted numbers — no guesswork, no double-counting.
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;background:var(--rose-light);border-color:#f0c4d0;">
+        <h4>❌ Without the semantic layer</h4>
+        <p>The AI would guess the formula, potentially include cancelled orders, and produce a number that doesn't match Finance's report.</p>
+      </div>
+    </div>
+
+    <div class="scenario" id="s2">
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--green);">AN</div>
+        <div class="bubble">
+          The analyst opens a semantic query tool and picks:<br>
+          <strong>Metrics:</strong> Net Revenue, Total Orders<br>
+          <strong>Dimensions:</strong> Product Category, Order Month<br>
+          <strong>Filter:</strong> Last quarter<br><br>
+          They click "Run." Done. No manual data wrangling needed.
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;background:var(--rose-light);border-color:#f0c4d0;">
+        <h4>❌ Without the semantic layer</h4>
+        <p>The analyst spends 2 hours writing a custom query, double-checking which tables to connect, and hoping their formula matches what Finance uses.</p>
+      </div>
+    </div>
+
+    <div class="scenario" id="s3">
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--amber);">BI</div>
+        <div class="bubble">
+          The executive dashboard pulls "Net Revenue" and "Avg Order Value" directly from the semantic layer.<br><br>
+          The number the CEO sees on Monday morning is <strong>exactly the same number</strong> Finance reported on Friday — because they share the same underlying definition.
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px;background:var(--rose-light);border-color:#f0c4d0;">
+        <h4>❌ Without the semantic layer</h4>
+        <p>The dashboard was built by a different team with a slightly different formula. The CEO's number doesn't match the CFO's — and the meeting derails into a debate about which number is right.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========== TAB 6: BENEFITS =========== -->
+<div class="tab-panel" id="tab-benefits">
+  <span class="sec-label lg">The Payoff</span>
+  <h2>Why It Matters to Your Business</h2>
+
+  <div class="cards">
+    <div class="card"><div class="card-icon">🎯</div><h4>One Version of the Truth</h4><p>"Revenue" means the same thing in every dashboard, report, email, and AI answer across the entire company.</p></div>
+    <div class="card"><div class="card-icon">🤖</div><h4>AI You Can Actually Trust</h4><p>AI reporting tools produce accurate answers because they follow the official definitions instead of guessing.</p></div>
+    <div class="card"><div class="card-icon">⚡</div><h4>Answers in Minutes, Not Days</h4><p>Business users get data on demand — no waiting for an analyst to write a custom report.</p></div>
+    <div class="card"><div class="card-icon">🔄</div><h4>Change Once, Update Everywhere</h4><p>If the definition of a metric changes, you update it in one place and every consumer reflects it instantly.</p></div>
+    <div class="card"><div class="card-icon">🧑‍🤝‍🧑</div><h4>Self-Service for Everyone</h4><p>Non-technical team members can explore data using business terms they already understand.</p></div>
+    <div class="card"><div class="card-icon">🛡️</div><h4>Governance &amp; Compliance</h4><p>Audit trails and controlled definitions reduce the risk of reporting errors in regulated environments.</p></div>
+  </div>
+
+  <h3 style="margin-top:32px;">Before &amp; After Comparison</h3>
+  <table class="cmp-table">
+    <tr><th style="width:28%;">Area</th><th>Before</th><th>After</th></tr>
+    <tr>
+      <td><strong>Revenue definition</strong></td>
+      <td class="bad">Different per team & tool</td>
+      <td class="good">✓ One authoritative formula</td>
+    </tr>
+    <tr>
+      <td><strong>AI-generated reports</strong></td>
+      <td class="bad">Often wrong or inconsistent</td>
+      <td class="good">✓ Accurate by design</td>
+    </tr>
+    <tr>
+      <td><strong>New report request</strong></td>
+      <td class="bad">Data team ticket — days</td>
+      <td class="good">✓ Self-service — minutes</td>
+    </tr>
+    <tr>
+      <td><strong>Dashboard vs. Finance</strong></td>
+      <td class="bad">Numbers rarely match</td>
+      <td class="good">✓ Always consistent</td>
+    </tr>
+    <tr>
+      <td><strong>Onboarding new staff</strong></td>
+      <td class="bad">Tribal knowledge, buried docs</td>
+      <td class="good">✓ Browse the metric catalog</td>
+    </tr>
+    <tr>
+      <td><strong>Metric definition changes</strong></td>
+      <td class="bad">Update 12 dashboards manually</td>
+      <td class="good">✓ Update once, reflected everywhere</td>
+    </tr>
+  </table>
+</div>
+</div>
+
+<div style="text-align:center;padding:40px 20px;color:var(--text-dim);font-size:.78rem;border-top:1px solid var(--border);">
+  Semantic Layer Guide — ShopWave (fictional example) — For business education purposes
+</div>
+
+<script>
+// Tab navigation
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Scenario toggle
+document.querySelectorAll('.s-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.s-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.s).classList.add('active');
+  });
+});
+
+// Accordions
+document.querySelectorAll('.acc-header').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
+});
+</script>
+</body>
+</html>
