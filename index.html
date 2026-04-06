@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Understanding the Semantic Layer</title>
+<title>Semantic Layer &amp; Data Mesh — A Banking Guide</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -23,31 +23,29 @@
   --rose-light: #fce8ee;
   --purple: #6c4ea3;
   --purple-light: #f0ebfa;
+  --teal: #0e7c6b;
+  --teal-light: #e2f5f1;
   --radius: 12px;
   --shadow: 0 2px 12px rgba(0,0,0,.06);
 }
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:var(--text); line-height:1.72; }
 
-/* HERO */
 .hero {
   background: linear-gradient(135deg, #1a2744 0%, #2d4a7a 100%);
-  color: #fff;
-  padding: 72px 32px 64px;
-  text-align: center;
+  color: #fff; padding: 72px 32px 64px; text-align: center;
 }
 .hero h1 { font-family:'Playfair Display',serif; font-size:2.8rem; margin-bottom:14px; font-weight:700; }
-.hero p { font-size:1.15rem; max-width:580px; margin:0 auto; opacity:.85; line-height:1.7; }
+.hero p { font-size:1.15rem; max-width:620px; margin:0 auto; opacity:.85; line-height:1.7; }
 
-.wrap { max-width:860px; margin:0 auto; padding:0 24px; }
+.wrap { max-width:880px; margin:0 auto; padding:0 24px; }
 
-/* TABS */
 .tab-bar {
-  display:flex; gap:0; margin:40px auto 0; max-width:860px; padding:0 24px;
+  display:flex; gap:0; margin:40px auto 0; max-width:880px; padding:0 24px;
   border-bottom:2px solid var(--border); overflow-x:auto;
 }
 .tab-btn {
-  padding:14px 22px; font-size:.92rem; font-weight:600; background:none; border:none;
+  padding:14px 20px; font-size:.88rem; font-weight:600; background:none; border:none;
   color:var(--text-dim); cursor:pointer; border-bottom:3px solid transparent;
   margin-bottom:-2px; white-space:nowrap; transition: all .2s;
 }
@@ -57,7 +55,6 @@ body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:var(-
 .tab-panel { display:none; padding:40px 0 56px; }
 .tab-panel.active { display:block; }
 
-/* SECTION HEADERS */
 .sec-label {
   display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase;
   letter-spacing:1.8px; padding:5px 14px; border-radius:20px; margin-bottom:16px;
@@ -67,12 +64,14 @@ body { font-family:'Source Sans 3',sans-serif; background:var(--bg); color:var(-
 .la { background:var(--amber-light); color:var(--amber); }
 .lr { background:var(--rose-light); color:var(--rose); }
 .lp { background:var(--purple-light); color:var(--purple); }
+.lt { background:var(--teal-light); color:var(--teal); }
 
 h2 { font-family:'Playfair Display',serif; font-size:1.85rem; margin-bottom:16px; color:var(--navy); }
 h3 { font-size:1.05rem; font-weight:700; margin:28px 0 10px; color:var(--navy); }
 p { margin-bottom:14px; }
+ul { padding-left:20px; margin-bottom:14px; }
+li { margin-bottom:6px; }
 
-/* CARDS */
 .cards { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:20px 0; }
 .card {
   background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
@@ -82,9 +81,8 @@ p { margin-bottom:14px; }
 .card h4 { font-size:.98rem; font-weight:700; margin-bottom:6px; color:var(--navy); }
 .card p { font-size:.88rem; color:var(--text-dim); margin:0; }
 
-/* SCENARIO TOGGLE */
 .scenario-wrap { margin:24px 0; }
-.scenario-tabs { display:flex; gap:8px; margin-bottom:16px; }
+.scenario-tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
 .s-btn {
   padding:10px 20px; border-radius:8px; border:1px solid var(--border);
   background:var(--surface); font-size:.88rem; font-weight:600; cursor:pointer;
@@ -101,12 +99,11 @@ p { margin-bottom:14px; }
 }
 .bubble {
   background:var(--surface); border:1px solid var(--border); border-radius:12px;
-  padding:12px 18px; font-size:.9rem; box-shadow:var(--shadow); max-width:520px;
+  padding:12px 18px; font-size:.9rem; box-shadow:var(--shadow); max-width:540px;
 }
 .bubble.ai { background:var(--blue-light); border-color:#c8ddf4; }
 .bubble .label { font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.8px; margin-bottom:4px; }
 
-/* FLOW */
 .flow { margin:24px 0; }
 .flow-step {
   display:flex; gap:16px; align-items:flex-start; margin-bottom:0;
@@ -114,8 +111,7 @@ p { margin-bottom:14px; }
 }
 .flow-step:last-child { padding-bottom:0; }
 .flow-step::before {
-  content:''; position:absolute; left:19px; top:40px; bottom:0; width:2px;
-  background:var(--border);
+  content:''; position:absolute; left:19px; top:40px; bottom:0; width:2px; background:var(--border);
 }
 .flow-step:last-child::before { display:none; }
 .flow-num {
@@ -126,7 +122,6 @@ p { margin-bottom:14px; }
 .flow-content h4 { font-size:.95rem; font-weight:700; margin-bottom:4px; color:var(--navy); }
 .flow-content p { font-size:.88rem; color:var(--text-dim); margin:0; }
 
-/* COMPARISON TABLE */
 .cmp-table { width:100%; border-collapse:collapse; margin:20px 0; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
 .cmp-table th { background:var(--navy); color:#fff; text-align:left; padding:14px 18px; font-size:.82rem; font-weight:600; text-transform:uppercase; letter-spacing:.8px; }
 .cmp-table td { padding:14px 18px; border-top:1px solid var(--border); font-size:.9rem; background:var(--surface); }
@@ -134,7 +129,6 @@ p { margin-bottom:14px; }
 .bad { color:var(--rose); }
 .good { color:var(--green); font-weight:600; }
 
-/* DIAGRAM */
 .arch { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:32px; margin:24px 0; box-shadow:var(--shadow); text-align:center; }
 .arch-tier { margin:8px 0; }
 .arch-label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:1.6px; color:var(--text-dim); margin-bottom:8px; }
@@ -143,9 +137,11 @@ p { margin-bottom:14px; }
 .ab1 { background:#e8f0fa; color:var(--blue); border:1px solid #c8ddf4; }
 .ab2 { background:var(--green-light); color:var(--green); border:1px solid #b4e0cc; }
 .ab3 { background:var(--amber-light); color:var(--amber); border:1px solid #f0ddb0; }
+.ab4 { background:var(--teal-light); color:var(--teal); border:1px solid #a8ddd4; }
+.ab5 { background:var(--purple-light); color:var(--purple); border:1px solid #cfc4e8; }
+.ab6 { background:var(--rose-light); color:var(--rose); border:1px solid #f0c4d0; }
 .arch-arrow { font-size:1.3rem; color:var(--border); margin:6px 0; }
 
-/* ACCORDION */
 .acc-item { border:1px solid var(--border); border-radius:var(--radius); margin:10px 0; background:var(--surface); box-shadow:var(--shadow); overflow:hidden; }
 .acc-header {
   padding:16px 22px; cursor:pointer; display:flex; justify-content:space-between;
@@ -157,10 +153,40 @@ p { margin-bottom:14px; }
 .acc-body { padding:0 22px 20px; font-size:.9rem; color:var(--text-dim); display:none; }
 .acc-item.open .acc-body { display:block; }
 
+.mesh-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:20px 0; }
+.domain-card {
+  background:var(--surface); border-radius:var(--radius); padding:20px 22px;
+  box-shadow:var(--shadow); border-left:4px solid var(--blue); cursor:pointer; transition: all .25s;
+}
+.domain-card:nth-child(2) { border-left-color:var(--green); }
+.domain-card:nth-child(3) { border-left-color:var(--amber); }
+.domain-card:nth-child(4) { border-left-color:var(--purple); }
+.domain-card:nth-child(5) { border-left-color:var(--teal); }
+.domain-card:nth-child(6) { border-left-color:var(--rose); }
+.domain-card h4 { font-size:.95rem; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.domain-card .dm-sub { font-size:.82rem; color:var(--text-dim); margin-bottom:8px; }
+.domain-card .dm-detail { font-size:.84rem; color:var(--text-dim); display:none; }
+.domain-card.open .dm-detail { display:block; }
+.domain-card .dm-toggle { font-size:.78rem; color:var(--blue); font-weight:600; }
+
+.callout { border-radius:var(--radius); padding:20px 24px; margin:20px 0; }
+.callout h4 { font-size:.95rem; margin-bottom:6px; }
+.callout p { font-size:.88rem; margin:0; }
+.callout-amber { background:var(--amber-light); border:1px solid #f0ddb0; }
+.callout-green { background:var(--green-light); border:1px solid #b4e0cc; }
+.callout-rose { background:var(--rose-light); border:1px solid #f0c4d0; }
+.callout-teal { background:var(--teal-light); border:1px solid #a8ddd4; }
+
+.mesh-flow-row {
+  display:flex; align-items:center; justify-content:center; gap:12px; margin:10px 0; flex-wrap:wrap;
+}
+.mf-box { padding:10px 18px; border-radius:8px; font-size:.82rem; font-weight:600; text-align:center; }
+.mf-arrow { color:var(--text-dim); font-size:1.2rem; }
+
 @media(max-width:640px) {
   .hero h1 { font-size:1.9rem; }
-  .cards { grid-template-columns:1fr; }
-  .tab-btn { padding:12px 14px; font-size:.82rem; }
+  .cards, .mesh-grid { grid-template-columns:1fr; }
+  .tab-btn { padding:12px 12px; font-size:.78rem; }
   h2 { font-size:1.45rem; }
 }
 </style>
@@ -168,373 +194,491 @@ p { margin-bottom:14px; }
 <body>
 
 <div class="hero">
-  <h1>The Semantic Layer Explained</h1>
-  <p>A practical guide for business leaders — how one translation layer eliminates conflicting numbers, powers AI reporting, and puts everyone on the same page.</p>
+  <h1>Semantic Layer &amp; Data Mesh</h1>
+  <p>A business guide for banking — how domain-owned data products and a shared semantic layer deliver one trusted version of the truth across the enterprise.</p>
 </div>
 
 <div class="tab-bar" id="tabBar">
   <button class="tab-btn active" data-tab="problem">The Problem</button>
   <button class="tab-btn" data-tab="what">What Is It?</button>
-  <button class="tab-btn" data-tab="example">Live Example</button>
+  <button class="tab-btn" data-tab="mesh">Data Mesh</button>
+  <button class="tab-btn" data-tab="example">Bank Example</button>
   <button class="tab-btn" data-tab="how">How It's Built</button>
   <button class="tab-btn" data-tab="action">See It In Action</button>
   <button class="tab-btn" data-tab="benefits">Benefits</button>
 </div>
 
-<!-- =========== TAB 1: THE PROBLEM =========== -->
 <div class="wrap">
+
+<!-- TAB 1: PROBLEM -->
 <div class="tab-panel active" id="tab-problem">
   <span class="sec-label lr">The Challenge</span>
   <h2>Same Question, Different Answers</h2>
-  <p>Imagine a mid-size online retailer — let's call them <strong>ShopWave</strong>. Three teams ask what seems like the same question:</p>
+  <p>Imagine a large bank — let's call it <strong>Meridian Bank</strong>. Multiple divisions ask what sounds like the same question:</p>
 
   <div class="bubble-row">
-    <div class="bubble-avatar" style="background:var(--blue);">MK</div>
+    <div class="bubble-avatar" style="background:var(--blue);">RL</div>
     <div class="bubble">
-      <div class="label" style="color:var(--blue);">Marketing Team</div>
-      "What was last quarter's <strong>revenue</strong>?"<br>
-      <span style="font-size:.82rem;color:var(--text-dim);">They mean total sales — every transaction, before any adjustments.</span>
+      <div class="label" style="color:var(--blue);">Retail Lending</div>
+      "What is our total <strong>loan exposure</strong>?"<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">They mean outstanding principal on consumer loans.</span>
+    </div>
+  </div>
+  <div class="bubble-row">
+    <div class="bubble-avatar" style="background:var(--green);">RM</div>
+    <div class="bubble">
+      <div class="label" style="color:var(--green);">Risk Management</div>
+      "What is our total <strong>loan exposure</strong>?"<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">They mean outstanding principal plus unused credit lines plus off-balance-sheet commitments.</span>
+    </div>
+  </div>
+  <div class="bubble-row">
+    <div class="bubble-avatar" style="background:var(--purple);">CX</div>
+    <div class="bubble">
+      <div class="label" style="color:var(--purple);">Chief Executive</div>
+      Asks the <strong>AI reporting tool</strong>: "Show me loan exposure by segment."<br>
+      <span style="font-size:.82rem;color:var(--text-dim);">The AI pulls from the wrong system, mixes retail and commercial data, and produces a misleading number.</span>
     </div>
   </div>
 
-  <div class="bubble-row">
-    <div class="bubble-avatar" style="background:var(--green);">FN</div>
-    <div class="bubble">
-      <div class="label" style="color:var(--green);">Finance Team</div>
-      "What was last quarter's <strong>revenue</strong>?"<br>
-      <span style="font-size:.82rem;color:var(--text-dim);">They mean net sales — completed orders only, minus returns and discounts.</span>
-    </div>
-  </div>
-
-  <div class="bubble-row">
-    <div class="bubble-avatar" style="background:var(--purple);">VP</div>
-    <div class="bubble">
-      <div class="label" style="color:var(--purple);">VP of Sales</div>
-      Asks the <strong>AI reporting tool</strong>: "Show me revenue by category."<br>
-      <span style="font-size:.82rem;color:var(--text-dim);">The AI guesses how to pull the data — and accidentally double-counts refunded orders. The number is wrong.</span>
-    </div>
-  </div>
-
-  <h3>The Root Cause</h3>
-  <p>The problem isn't bad data. The data is fine. The problem is that <strong>no one has written down what "revenue" actually means</strong> — which transactions to include, which to exclude, and how to calculate it. Every team, every dashboard, and every AI tool is interpreting it differently.</p>
-
+  <h3>Why Does This Happen in Banks?</h3>
   <div class="cards">
-    <div class="card">
-      <div class="card-icon">🔀</div>
-      <h4>Conflicting Numbers</h4>
-      <p>The board deck says $4.2M, the finance report says $3.8M, and the AI chatbot says $4.5M. Trust erodes.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🤖</div>
-      <h4>AI Gets It Wrong</h4>
-      <p>Without clear definitions, AI tools guess at formulas and data relationships — often incorrectly.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🐌</div>
-      <h4>Slow Answers</h4>
-      <p>Every new question becomes a ticket to the data team. Days pass before anyone gets an answer.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🔁</div>
-      <h4>Duplicated Work</h4>
-      <p>Analysts in different departments rebuild the same calculations from scratch, each slightly differently.</p>
-    </div>
+    <div class="card"><div class="card-icon">🏦</div><h4>Siloed Divisions</h4><p>Retail, Commercial, Treasury, and Risk each have their own systems, databases, and definitions.</p></div>
+    <div class="card"><div class="card-icon">📊</div><h4>Hundreds of Reports</h4><p>Regulatory (Basel, CCAR), management, and customer reports all calculate "the same" metrics differently.</p></div>
+    <div class="card"><div class="card-icon">🤖</div><h4>AI Guesses Wrong</h4><p>Without clear definitions, AI tools join the wrong tables or miss required filters — dangerous in a regulated industry.</p></div>
+    <div class="card"><div class="card-icon">⚖️</div><h4>Regulatory Risk</h4><p>Inconsistent numbers across filings can trigger examiner findings and remediation orders.</p></div>
   </div>
 </div>
 
-<!-- =========== TAB 2: WHAT IS IT =========== -->
+<!-- TAB 2: WHAT IS IT -->
 <div class="tab-panel" id="tab-what">
   <span class="sec-label lb">The Concept</span>
-  <h2>A Shared Business Dictionary for Your Data</h2>
-  <p>A <strong>semantic layer</strong> is a translation layer that sits between your raw data and everyone who uses it — dashboards, AI tools, analysts, and business users. Think of it as an <strong>official company glossary</strong> that defines every business term in one place.</p>
+  <h2>Two Ideas That Work Together</h2>
+  <p>Meridian Bank needs two things: a way to <strong>organize who owns which data</strong> (Data Mesh) and a way to <strong>define what business terms mean</strong> (Semantic Layer). Here's how they fit:</p>
 
   <div class="cards" style="margin:28px 0;">
-    <div class="card">
+    <div class="card" style="border-left:4px solid var(--teal);">
+      <div class="card-icon">🕸️</div>
+      <h4>Data Mesh</h4>
+      <p>An organizational model where each business domain (Lending, Payments, Risk, etc.) <strong>owns, publishes, and maintains its own data</strong> as a product — rather than dumping everything into one central data lake.</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--blue);">
       <div class="card-icon">📖</div>
-      <h4>It defines metrics</h4>
-      <p>"Net Revenue" = total sales from completed orders, after discounts. Period. One formula, used everywhere.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🏷️</div>
-      <h4>It names things clearly</h4>
-      <p>Raw data column "cat_name" becomes "Product Category." Everyone speaks the same language.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🔗</div>
-      <h4>It maps relationships</h4>
-      <p>It knows that orders connect to products connect to categories — so AI and dashboards don't have to guess.</p>
-    </div>
-    <div class="card">
-      <div class="card-icon">🛡️</div>
-      <h4>It governs access</h4>
-      <p>Change a definition once, and every report, dashboard, and AI answer updates automatically.</p>
+      <h4>Semantic Layer</h4>
+      <p>A shared business dictionary that sits <strong>on top of all domain data products</strong>. It translates raw data into agreed-upon business metrics — so every consumer gets the same answer.</p>
     </div>
   </div>
 
   <h3>An Everyday Analogy</h3>
-  <p>Imagine your company's data is a giant warehouse full of parts. Without a semantic layer, every employee walks into the warehouse and has to figure out where things are, what they're called, and how they fit together. With a semantic layer, they get a <strong>well-organized catalog</strong> — item names, descriptions, and assembly instructions — so they can find and use what they need without wandering the aisles.</p>
+  <p>Think of a large hospital. Each department (Cardiology, Oncology, Radiology) manages its own patient records and expertise — that's the <strong>data mesh</strong>. But when any doctor looks up a patient, they see one unified medical record with standardized terminology — that's the <strong>semantic layer</strong>.</p>
 
   <div class="arch">
     <div class="arch-tier">
-      <div class="arch-label">Your Raw Data (the warehouse)</div>
+      <div class="arch-label">Domain Data Products (Data Mesh)</div>
       <div class="arch-boxes">
-        <div class="arch-box ab1">Orders Table</div>
-        <div class="arch-box ab1">Products Table</div>
-        <div class="arch-box ab1">Customers Table</div>
+        <div class="arch-box ab1">Lending</div>
+        <div class="arch-box ab2">Payments</div>
+        <div class="arch-box ab3">Risk</div>
+        <div class="arch-box ab5">Treasury</div>
+        <div class="arch-box ab6">Customer</div>
       </div>
     </div>
     <div class="arch-arrow">⬇</div>
     <div class="arch-tier">
-      <div class="arch-label">Semantic Layer (the catalog)</div>
+      <div class="arch-label">Semantic Layer (shared definitions)</div>
       <div class="arch-boxes">
-        <div class="arch-box ab2" style="min-width:340px;">Business Definitions · Relationships · Metric Formulas</div>
+        <div class="arch-box ab4" style="min-width:380px;">Business Metrics · Relationships · Governance Rules</div>
       </div>
     </div>
     <div class="arch-arrow">⬇</div>
     <div class="arch-tier">
-      <div class="arch-label">Everyone Who Needs Answers</div>
+      <div class="arch-label">Consumers</div>
       <div class="arch-boxes">
         <div class="arch-box ab3">AI Chatbot</div>
+        <div class="arch-box ab3">Reg. Reports</div>
         <div class="arch-box ab3">Dashboards</div>
-        <div class="arch-box ab3">Spreadsheets</div>
         <div class="arch-box ab3">Executives</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- =========== TAB 3: LIVE EXAMPLE =========== -->
-<div class="tab-panel" id="tab-example">
-  <span class="sec-label lg">ShopWave Example</span>
-  <h2>What ShopWave's Data Looks Like</h2>
-  <p>ShopWave tracks four types of business information. In the database they're stored as raw tables with short, technical column names. The semantic layer translates them into business language.</p>
+<!-- TAB 3: DATA MESH -->
+<div class="tab-panel" id="tab-mesh">
+  <span class="sec-label lt">Data Mesh</span>
+  <h2>How Meridian Bank Organizes Data by Domain</h2>
+  <p>In a <strong>data mesh</strong>, each business domain acts as an independent data team. They own their data end-to-end — from source systems to published "data products" that other domains can consume. Click any domain to explore:</p>
 
-  <div class="acc-item open">
-    <div class="acc-header">📦 Orders <span class="acc-chevron">▾</span></div>
-    <div class="acc-body">
-      <p>Every purchase a customer makes. Key information: order date, order status (completed, returned, or cancelled), discount applied, and shipping fee.</p>
+  <div class="mesh-grid">
+    <div class="domain-card" onclick="this.classList.toggle('open')">
+      <h4>🏠 Retail Lending Domain</h4>
+      <div class="dm-sub">Owner: Head of Consumer Lending</div>
+      <div class="dm-detail">
+        <p><strong>Source systems:</strong> Loan origination system, servicing platform</p>
+        <p><strong>Data products published:</strong></p>
+        <ul>
+          <li><strong>Loan Portfolio</strong> — every active loan with balance, rate, term, status</li>
+          <li><strong>Origination Pipeline</strong> — applications in progress with stage and approval status</li>
+          <li><strong>Delinquency Events</strong> — payment-missed events with days past due</li>
+        </ul>
+        <p><strong>Quality guarantee:</strong> Updated daily by 6 AM, reconciled to General Ledger monthly.</p>
+      </div>
+      <div class="dm-toggle">↕ Click to expand</div>
     </div>
-  </div>
-  <div class="acc-item">
-    <div class="acc-header">🛒 Order Line Items <span class="acc-chevron">▾</span></div>
-    <div class="acc-body">
-      <p>The individual products within each order. Tracks which product was bought, how many units, and the price per unit.</p>
+
+    <div class="domain-card" onclick="this.classList.toggle('open')">
+      <h4>💳 Payments Domain</h4>
+      <div class="dm-sub">Owner: Head of Transaction Banking</div>
+      <div class="dm-detail">
+        <p><strong>Source systems:</strong> Core banking, card processor, wire/ACH gateway</p>
+        <p><strong>Data products published:</strong></p>
+        <ul>
+          <li><strong>Transaction Ledger</strong> — every debit, credit, transfer with timestamps</li>
+          <li><strong>Fee Revenue</strong> — interchange, overdraft, wire fees by account</li>
+          <li><strong>Channel Activity</strong> — mobile vs. branch vs. ATM vs. online</li>
+        </ul>
+        <p><strong>Quality guarantee:</strong> Real-time feed, reconciled to GL nightly.</p>
+      </div>
+      <div class="dm-toggle">↕ Click to expand</div>
     </div>
-  </div>
-  <div class="acc-item">
-    <div class="acc-header">🏷️ Products <span class="acc-chevron">▾</span></div>
-    <div class="acc-body">
-      <p>The product catalog — name, which category it belongs to, and the company's cost to acquire the item.</p>
+
+    <div class="domain-card" onclick="this.classList.toggle('open')">
+      <h4>⚠️ Risk Domain</h4>
+      <div class="dm-sub">Owner: Chief Risk Officer</div>
+      <div class="dm-detail">
+        <p><strong>Source systems:</strong> Risk models, credit bureau feeds, stress testing engine</p>
+        <p><strong>Data products published:</strong></p>
+        <ul>
+          <li><strong>Credit Risk Scores</strong> — PD, LGD, EAD per exposure</li>
+          <li><strong>Provision Estimates</strong> — CECL/IFRS 9 expected credit loss</li>
+          <li><strong>Concentration Analysis</strong> — exposure by industry, geography, rating</li>
+        </ul>
+        <p><strong>Quality guarantee:</strong> Model-validated quarterly, data refreshed daily.</p>
+      </div>
+      <div class="dm-toggle">↕ Click to expand</div>
     </div>
-  </div>
-  <div class="acc-item">
-    <div class="acc-header">📂 Categories <span class="acc-chevron">▾</span></div>
-    <div class="acc-body">
-      <p>Top-level product groupings: Electronics, Clothing, Home Goods, etc.</p>
+
+    <div class="domain-card" onclick="this.classList.toggle('open')">
+      <h4>🏛️ Treasury Domain</h4>
+      <div class="dm-sub">Owner: Treasurer</div>
+      <div class="dm-detail">
+        <p><strong>Source systems:</strong> ALM system, trading book, funding desk</p>
+        <p><strong>Data products published:</strong></p>
+        <ul>
+          <li><strong>Liquidity Position</strong> — cash, HQLA, funding sources</li>
+          <li><strong>Interest Rate Sensitivity</strong> — NII impact per rate shift</li>
+          <li><strong>Funding Cost</strong> — blended cost of deposits, wholesale funding</li>
+        </ul>
+        <p><strong>Quality guarantee:</strong> Intraday for liquidity, daily for rate sensitivity.</p>
+      </div>
+      <div class="dm-toggle">↕ Click to expand</div>
+    </div>
+
+    <div class="domain-card" onclick="this.classList.toggle('open')">
+      <h4>👤 Customer Domain</h4>
+      <div class="dm-sub">Owner: Head of Customer Analytics</div>
+      <div class="dm-detail">
+        <p><strong>Source systems:</strong> CRM, KYC/AML platform, digital engagement</p>
+        <p><strong>Data products published:</strong></p>
+        <ul>
+          <li><strong>Customer 360</strong> — unified profile with all relationships</li>
+          <li><strong>Segment Assignments</strong> — mass market, affluent, private banking</li>
+          <li><strong>Lifetime Value</strong> — projected revenue per customer</li>
+        </ul>
+        <p><strong>Quality guarantee:</strong> Golden record updated nightly, deduplicated weekly.</p>
+      </div>
+      <div class="dm-toggle">↕ Click to expand</div>
+    </div>
+
+    <div class="domain-card" onclick="this.classList.toggle('open')">
+      <h4>📑 Regulatory Reporting Domain</h4>
+      <div class="dm-sub">Owner: Head of Regulatory Affairs</div>
+      <div class="dm-detail">
+        <p><strong>Source systems:</strong> Consumes from all other domains</p>
+        <p><strong>Data products published:</strong></p>
+        <ul>
+          <li><strong>Call Report Dataset</strong> — pre-mapped to FFIEC schedules</li>
+          <li><strong>Basel Capital Metrics</strong> — CET1, RWA, leverage ratios</li>
+          <li><strong>BSA/AML Summaries</strong> — SARs filed, CTRs, alert volumes</li>
+        </ul>
+        <p><strong>Quality guarantee:</strong> Attestation-grade, dual reconciliation.</p>
+      </div>
+      <div class="dm-toggle">↕ Click to expand</div>
     </div>
   </div>
 
-  <h3 style="margin-top:32px;">Dimensions — The "Group By" Labels</h3>
-  <p>Dimensions are the ways you want to <strong>slice and view</strong> your data. The semantic layer gives each one a clear business name:</p>
-  <table class="cmp-table">
-    <tr><th>Business Name</th><th>What It Means</th></tr>
-    <tr><td>Order Date</td><td>The calendar date a purchase was placed</td></tr>
-    <tr><td>Order Month</td><td>Rolled up to the month level for trend views</td></tr>
-    <tr><td>Order Status</td><td>Completed, returned, or cancelled</td></tr>
-    <tr><td>Product Name</td><td>The display name of the product</td></tr>
-    <tr><td>Product Category</td><td>Electronics, Clothing, Home Goods, etc.</td></tr>
-  </table>
+  <h3>The Four Principles of Data Mesh</h3>
+  <div class="cards">
+    <div class="card"><h4>1. Domain Ownership</h4><p>The people who best understand the data (Lending, Risk, etc.) own and maintain it — not a central IT team.</p></div>
+    <div class="card"><h4>2. Data as a Product</h4><p>Each domain publishes data that is discoverable, documented, and reliable — like an internal product for other teams.</p></div>
+    <div class="card"><h4>3. Self-Serve Platform</h4><p>A shared infrastructure makes it easy for any domain to publish and any consumer to access data products.</p></div>
+    <div class="card"><h4>4. Federated Governance</h4><p>Global standards (naming, quality, security) are enforced across all domains — <strong>this is where the semantic layer lives</strong>.</p></div>
+  </div>
 
-  <h3>Metrics — The Official Formulas</h3>
-  <p>Each metric is defined <strong>once</strong> with an agreed-upon formula. This is the heart of the semantic layer.</p>
-  <table class="cmp-table">
-    <tr><th>Metric</th><th>Business Definition</th></tr>
-    <tr><td><strong>Gross Revenue</strong></td><td>Total sales across all orders — before any discounts or returns.</td></tr>
-    <tr><td><strong>Net Revenue</strong></td><td>Sales from <em>completed orders only</em>, minus discounts. This is the "real" topline.</td></tr>
-    <tr><td><strong>Total Orders</strong></td><td>Count of distinct completed orders.</td></tr>
-    <tr><td><strong>Avg Order Value</strong></td><td>Net Revenue ÷ Total Orders.</td></tr>
-    <tr><td><strong>Return Rate</strong></td><td>Percentage of orders with a "returned" status.</td></tr>
-    <tr><td><strong>Gross Margin</strong></td><td>How much profit remains after product cost, as a percentage of Net Revenue.</td></tr>
-  </table>
+  <div class="callout callout-teal">
+    <h4>🔗 Data Mesh + Semantic Layer</h4>
+    <p>The semantic layer is the governance glue of data mesh. Each domain publishes its data products using its own structure, but the <strong>semantic layer unifies them</strong> under shared business definitions — so "Net Interest Income" calculated by Treasury and by Finance always means the same thing.</p>
+  </div>
+
+  <h3>How a Cross-Domain Query Flows</h3>
+  <div class="arch" style="text-align:center;">
+    <div class="mesh-flow-row">
+      <div class="mf-box ab5">CEO asks AI:<br>"Profitability by customer segment"</div>
+    </div>
+    <div class="arch-arrow">⬇</div>
+    <div class="mesh-flow-row">
+      <div class="mf-box ab4">Semantic Layer resolves:<br>which metrics, which domains, how to join</div>
+    </div>
+    <div class="arch-arrow">⬇</div>
+    <div class="mesh-flow-row">
+      <div class="mf-box ab1">Lending<br><em>Net Interest Income</em></div>
+      <div class="mf-arrow">+</div>
+      <div class="mf-box ab2">Payments<br><em>Fee Revenue</em></div>
+      <div class="mf-arrow">+</div>
+      <div class="mf-box ab6">Customer<br><em>Segment</em></div>
+    </div>
+    <div class="arch-arrow">⬇</div>
+    <div class="mesh-flow-row">
+      <div class="mf-box ab3">Trusted, consistent answer delivered</div>
+    </div>
+  </div>
 </div>
 
-<!-- =========== TAB 4: HOW IT'S BUILT =========== -->
+<!-- TAB 4: BANK EXAMPLE -->
+<div class="tab-panel" id="tab-example">
+  <span class="sec-label lg">Meridian Bank Example</span>
+  <h2>The Semantic Layer Definitions</h2>
+  <p>Below are the business dimensions and metrics that Meridian Bank has agreed upon. These form the core of the semantic layer — every AI tool, dashboard, and report uses these exact definitions.</p>
+
+  <h3>Dimensions — How You Slice the Data</h3>
+  <div class="acc-item open">
+    <div class="acc-header">📅 Time Dimensions <span class="acc-chevron">▾</span></div>
+    <div class="acc-body">
+      <p><strong>As-of Date</strong> — The reporting date for balance snapshots (e.g., month-end).</p>
+      <p><strong>Transaction Date</strong> — The date a payment, transfer, or origination occurred.</p>
+      <p><strong>Reporting Quarter</strong> — Calendar quarter, aligned to regulatory filing periods.</p>
+    </div>
+  </div>
+  <div class="acc-item">
+    <div class="acc-header">👤 Customer Dimensions <span class="acc-chevron">▾</span></div>
+    <div class="acc-body">
+      <p><strong>Customer Segment</strong> — Mass Market, Affluent, Private Banking, Commercial.</p>
+      <p><strong>Customer Region</strong> — Geographic region based on primary address.</p>
+      <p><strong>Relationship Tenure</strong> — Years since first account opened (New, 1-3 yr, 3-10 yr, 10+ yr).</p>
+    </div>
+  </div>
+  <div class="acc-item">
+    <div class="acc-header">🏦 Product Dimensions <span class="acc-chevron">▾</span></div>
+    <div class="acc-body">
+      <p><strong>Product Line</strong> — Mortgage, Auto Loan, Credit Card, Checking, Savings, etc.</p>
+      <p><strong>Product Category</strong> — Lending vs. Deposits vs. Fee-Based Services.</p>
+      <p><strong>Channel</strong> — Branch, Online, Mobile App, ATM, Call Center.</p>
+    </div>
+  </div>
+  <div class="acc-item">
+    <div class="acc-header">⚠️ Risk Dimensions <span class="acc-chevron">▾</span></div>
+    <div class="acc-body">
+      <p><strong>Risk Rating</strong> — Internal 1-10 scale (1 = lowest risk).</p>
+      <p><strong>Delinquency Bucket</strong> — Current, 30 DPD, 60 DPD, 90+ DPD.</p>
+      <p><strong>Collateral Type</strong> — Real estate, vehicle, unsecured, cash-secured.</p>
+    </div>
+  </div>
+
+  <h3>Metrics — The Official Formulas</h3>
+  <p>Each metric has <strong>one definition</strong> used bank-wide. No more "your revenue vs. my revenue."</p>
+  <table class="cmp-table">
+    <tr><th>Metric</th><th>Business Definition</th><th>Source Domain</th></tr>
+    <tr><td><strong>Total Loan Exposure</strong></td><td>Outstanding principal + undrawn commitments + off-balance-sheet items. Used for regulatory and risk reporting.</td><td>Lending + Risk</td></tr>
+    <tr><td><strong>Net Interest Income</strong></td><td>Interest earned on loans and investments minus interest paid on deposits and borrowings.</td><td>Treasury</td></tr>
+    <tr><td><strong>Non-Interest Income</strong></td><td>Fee revenue from payments, advisory, and service charges.</td><td>Payments</td></tr>
+    <tr><td><strong>Total Revenue</strong></td><td>Net Interest Income + Non-Interest Income.</td><td>Cross-domain</td></tr>
+    <tr><td><strong>Net Charge-Off Rate</strong></td><td>Loans written off minus recoveries, divided by average loan balance, annualized.</td><td>Lending + Risk</td></tr>
+    <tr><td><strong>Cost-to-Income Ratio</strong></td><td>Operating expenses divided by Total Revenue. Lower is more efficient.</td><td>Cross-domain</td></tr>
+    <tr><td><strong>CET1 Ratio</strong></td><td>Common Equity Tier 1 capital divided by Risk-Weighted Assets.</td><td>Reg. Reporting</td></tr>
+    <tr><td><strong>Customer Lifetime Value</strong></td><td>Projected 10-year discounted revenue minus servicing cost per customer.</td><td>Customer</td></tr>
+  </table>
+
+  <div class="callout callout-amber">
+    <h4>💡 Notice the "Source Domain" Column</h4>
+    <p>Some metrics pull from a single domain. Others — like Total Revenue — combine data from multiple domains. The semantic layer handles this cross-domain orchestration automatically, so the consumer just asks for "Total Revenue" and gets the right answer.</p>
+  </div>
+</div>
+
+<!-- TAB 5: HOW IT'S BUILT -->
 <div class="tab-panel" id="tab-how">
   <span class="sec-label la">Build Process</span>
-  <h2>How Do You Create a Semantic Layer?</h2>
-  <p>Building a semantic layer is a collaborative process between business stakeholders and the data team. Here are the five key steps:</p>
+  <h2>How Meridian Bank Built It</h2>
+  <p>Building a semantic layer on top of a data mesh is a collaborative effort. Here's the process:</p>
 
   <div class="flow">
     <div class="flow-step">
       <div class="flow-num">1</div>
       <div class="flow-content">
-        <h4>Agree on Business Terms</h4>
-        <p>Get Marketing, Finance, Sales, and leadership in a room. Agree: what does "revenue" mean? What about "active customer"? Document every term in plain English.</p>
+        <h4>Establish Domain Ownership</h4>
+        <p>Each division (Lending, Risk, Payments, etc.) formally designates a data product owner responsible for quality, documentation, and publishing their data products.</p>
       </div>
     </div>
     <div class="flow-step">
       <div class="flow-num">2</div>
       <div class="flow-content">
-        <h4>Map Terms to Data</h4>
-        <p>The data team connects each agreed business term to the actual tables and columns in the database. "Net Revenue" maps to a specific calculation on specific tables.</p>
+        <h4>Agree on Enterprise Business Definitions</h4>
+        <p>A cross-functional working group — including Finance, Risk, and line of business leaders — agrees on what each metric means. This is the hardest and most valuable step.</p>
       </div>
     </div>
     <div class="flow-step">
       <div class="flow-num">3</div>
       <div class="flow-content">
-        <h4>Define Relationships</h4>
-        <p>Spell out how data connects: orders contain line items, line items reference products, products belong to categories. This is recorded once so no one has to figure it out again.</p>
+        <h4>Map Metrics to Domain Data Products</h4>
+        <p>The data team connects each agreed metric to the specific data products from each domain. "Total Revenue" maps to Treasury's NII product + Payments' fee revenue product.</p>
       </div>
     </div>
     <div class="flow-step">
       <div class="flow-num">4</div>
       <div class="flow-content">
-        <h4>Configure the Semantic Layer Tool</h4>
-        <p>The data team enters the definitions into a semantic layer platform (popular options include Looker, dbt, Cube, or AtScale). Think of this as publishing the official catalog.</p>
+        <h4>Define Cross-Domain Relationships</h4>
+        <p>Specify how data products link together: Loans connect to Customers via a customer identifier; Customers connect to Segments; Transactions connect to Accounts, etc.</p>
       </div>
     </div>
     <div class="flow-step">
       <div class="flow-num">5</div>
       <div class="flow-content">
-        <h4>Connect Consumers</h4>
-        <p>Dashboards, AI chatbots, spreadsheet add-ins, and analyst tools are all pointed at the semantic layer instead of directly at the database. Now everyone draws from the same definitions.</p>
+        <h4>Configure the Semantic Layer Platform</h4>
+        <p>The data engineering team publishes all definitions into a semantic layer tool. Popular platforms in banking include AtScale, Cube, dbt Semantic Layer, and Looker.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">6</div>
+      <div class="flow-content">
+        <h4>Connect All Consumers</h4>
+        <p>AI chatbots, executive dashboards, regulatory reports, analyst tools, and spreadsheets all point at the semantic layer — not directly at raw data. Everyone draws from the same well.</p>
       </div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:24px;background:var(--amber-light);border-color:#f0ddb0;">
+  <div class="callout callout-amber">
     <h4>💡 Key Point for Leaders</h4>
-    <p style="color:var(--text);">The technical setup is handled by your data team. <strong>Your role</strong> is Step 1 — owning the business definitions. The semantic layer is only as good as the agreements behind it.</p>
+    <p>Steps 5-6 are technical. <strong>Your role is Steps 1-2</strong> — establishing ownership and agreeing on definitions. The semantic layer is only as good as the business consensus behind it.</p>
   </div>
 </div>
 
-<!-- =========== TAB 5: SEE IT IN ACTION =========== -->
+<!-- TAB 6: IN ACTION -->
 <div class="tab-panel" id="tab-action">
   <span class="sec-label lp">In Action</span>
   <h2>How Different People Use It</h2>
-  <p>Click a scenario to see how the semantic layer changes the experience for each role:</p>
+  <p>Click a scenario to see how the semantic layer changes the experience:</p>
 
   <div class="scenario-wrap">
     <div class="scenario-tabs">
-      <button class="s-btn active" data-s="s1">VP asks AI</button>
-      <button class="s-btn" data-s="s2">Analyst pulls a report</button>
-      <button class="s-btn" data-s="s3">Dashboard</button>
+      <button class="s-btn active" data-s="s1">CEO asks AI</button>
+      <button class="s-btn" data-s="s2">Risk analyst</button>
+      <button class="s-btn" data-s="s3">Board dashboard</button>
+      <button class="s-btn" data-s="s4">Reg. reporting</button>
     </div>
 
     <div class="scenario active" id="s1">
       <div class="bubble-row">
-        <div class="bubble-avatar" style="background:var(--purple);">VP</div>
-        <div class="bubble">
-          "Show me net revenue by product category for Q4."
-        </div>
+        <div class="bubble-avatar" style="background:var(--purple);">CEO</div>
+        <div class="bubble">"Show me total revenue and cost-to-income ratio by customer segment for Q4."</div>
       </div>
       <div class="bubble-row">
         <div class="bubble-avatar" style="background:var(--blue);">AI</div>
         <div class="bubble ai">
           <div class="label" style="color:var(--blue);">AI Reporting Assistant</div>
-          The AI reads the semantic layer and knows:<br>
-          ✅ "Net Revenue" = completed orders, minus discounts<br>
-          ✅ "Product Category" = the top-level grouping<br>
-          ✅ How to properly connect orders → items → products → categories<br><br>
-          It returns the correct, trusted numbers — no guesswork, no double-counting.
+          The AI reads the semantic layer and knows:<br><br>
+          ✅ "Total Revenue" = NII (from Treasury domain) + Non-Interest Income (from Payments domain)<br>
+          ✅ "Cost-to-Income" = Operating Expenses ÷ Total Revenue<br>
+          ✅ "Customer Segment" comes from the Customer domain<br>
+          ✅ How to join data across all three domains correctly<br><br>
+          It returns accurate, consistent numbers — no guesswork.
         </div>
       </div>
-      <div class="card" style="margin-top:16px;background:var(--rose-light);border-color:#f0c4d0;">
-        <h4>❌ Without the semantic layer</h4>
-        <p>The AI would guess the formula, potentially include cancelled orders, and produce a number that doesn't match Finance's report.</p>
+      <div class="callout callout-rose">
+        <h4>❌ Without semantic layer + data mesh</h4>
+        <p>The AI queries a monolithic data lake, accidentally mixes commercial and retail income, and uses a fee revenue formula that doesn't match Finance's. The CEO gets a number that contradicts the CFO's board report.</p>
       </div>
     </div>
 
     <div class="scenario" id="s2">
       <div class="bubble-row">
-        <div class="bubble-avatar" style="background:var(--green);">AN</div>
+        <div class="bubble-avatar" style="background:var(--green);">RA</div>
         <div class="bubble">
-          The analyst opens a semantic query tool and picks:<br>
-          <strong>Metrics:</strong> Net Revenue, Total Orders<br>
-          <strong>Dimensions:</strong> Product Category, Order Month<br>
-          <strong>Filter:</strong> Last quarter<br><br>
-          They click "Run." Done. No manual data wrangling needed.
+          The risk analyst opens the semantic query tool and picks:<br><br>
+          <strong>Metrics:</strong> Total Loan Exposure, Net Charge-Off Rate<br>
+          <strong>Dimensions:</strong> Product Line, Risk Rating, Region<br>
+          <strong>Filter:</strong> As-of Q4 2025<br><br>
+          One click. The semantic layer pulls from the Lending and Risk domains, joins them correctly, and delivers the answer.
         </div>
       </div>
-      <div class="card" style="margin-top:16px;background:var(--rose-light);border-color:#f0c4d0;">
-        <h4>❌ Without the semantic layer</h4>
-        <p>The analyst spends 2 hours writing a custom query, double-checking which tables to connect, and hoping their formula matches what Finance uses.</p>
+      <div class="callout callout-rose">
+        <h4>❌ Without it</h4>
+        <p>The analyst spends a full day chasing down extracts from two systems, manually reconciling them, and hoping the exposure formula matches what the CRO presented last month.</p>
       </div>
     </div>
 
     <div class="scenario" id="s3">
       <div class="bubble-row">
-        <div class="bubble-avatar" style="background:var(--amber);">BI</div>
+        <div class="bubble-avatar" style="background:var(--amber);">BD</div>
         <div class="bubble">
-          The executive dashboard pulls "Net Revenue" and "Avg Order Value" directly from the semantic layer.<br><br>
-          The number the CEO sees on Monday morning is <strong>exactly the same number</strong> Finance reported on Friday — because they share the same underlying definition.
+          The board dashboard displays CET1 Ratio, Total Revenue, Net Charge-Off Rate, and Cost-to-Income Ratio — all pulled from the semantic layer.<br><br>
+          The number the board sees is <strong>exactly the same</strong> as the number in the Call Report, the CFO's slide deck, and the AI chatbot's answer — because they all share the same definitions.
         </div>
       </div>
-      <div class="card" style="margin-top:16px;background:var(--rose-light);border-color:#f0c4d0;">
-        <h4>❌ Without the semantic layer</h4>
-        <p>The dashboard was built by a different team with a slightly different formula. The CEO's number doesn't match the CFO's — and the meeting derails into a debate about which number is right.</p>
+      <div class="callout callout-rose">
+        <h4>❌ Without it</h4>
+        <p>The board deck was built by FP&A, the dashboard by BI, and the regulatory report by a separate team. Three different numbers for "revenue" appear in the same week. The board loses confidence in the data.</p>
+      </div>
+    </div>
+
+    <div class="scenario" id="s4">
+      <div class="bubble-row">
+        <div class="bubble-avatar" style="background:var(--teal);">RG</div>
+        <div class="bubble">
+          Regulatory reporting pulls <strong>CET1 Ratio</strong> and <strong>Total Loan Exposure</strong> directly from the semantic layer — the same definitions used for internal management reporting.<br><br>
+          When examiners ask "how does your internal exposure figure reconcile to Schedule RC-C?", the answer is: <strong>they share the same source definition</strong>. Reconciliation is built in.
+        </div>
+      </div>
+      <div class="callout callout-rose">
+        <h4>❌ Without it</h4>
+        <p>The Call Report team builds exposure from scratch using their own extract. It doesn't match Risk's number. A weeks-long reconciliation exercise follows — every quarter.</p>
       </div>
     </div>
   </div>
 </div>
 
-<!-- =========== TAB 6: BENEFITS =========== -->
+<!-- TAB 7: BENEFITS -->
 <div class="tab-panel" id="tab-benefits">
   <span class="sec-label lg">The Payoff</span>
-  <h2>Why It Matters to Your Business</h2>
+  <h2>Why This Matters for the Bank</h2>
 
   <div class="cards">
-    <div class="card"><div class="card-icon">🎯</div><h4>One Version of the Truth</h4><p>"Revenue" means the same thing in every dashboard, report, email, and AI answer across the entire company.</p></div>
-    <div class="card"><div class="card-icon">🤖</div><h4>AI You Can Actually Trust</h4><p>AI reporting tools produce accurate answers because they follow the official definitions instead of guessing.</p></div>
-    <div class="card"><div class="card-icon">⚡</div><h4>Answers in Minutes, Not Days</h4><p>Business users get data on demand — no waiting for an analyst to write a custom report.</p></div>
-    <div class="card"><div class="card-icon">🔄</div><h4>Change Once, Update Everywhere</h4><p>If the definition of a metric changes, you update it in one place and every consumer reflects it instantly.</p></div>
-    <div class="card"><div class="card-icon">🧑‍🤝‍🧑</div><h4>Self-Service for Everyone</h4><p>Non-technical team members can explore data using business terms they already understand.</p></div>
-    <div class="card"><div class="card-icon">🛡️</div><h4>Governance &amp; Compliance</h4><p>Audit trails and controlled definitions reduce the risk of reporting errors in regulated environments.</p></div>
+    <div class="card"><div class="card-icon">🎯</div><h4>One Version of the Truth</h4><p>"Revenue," "exposure," and "capital ratio" mean the same thing in every report, dashboard, AI answer, and regulatory filing.</p></div>
+    <div class="card"><div class="card-icon">🤖</div><h4>AI You Can Trust</h4><p>AI reporting tools produce accurate, auditable answers because they follow the official enterprise definitions.</p></div>
+    <div class="card"><div class="card-icon">⚡</div><h4>Faster Answers</h4><p>Cross-domain questions that took days of analyst work now come back in minutes via self-service or AI.</p></div>
+    <div class="card"><div class="card-icon">🕸️</div><h4>Scalable Ownership</h4><p>Data mesh means each domain scales independently. No central bottleneck when Lending or Payments grows.</p></div>
+    <div class="card"><div class="card-icon">⚖️</div><h4>Regulatory Confidence</h4><p>Internal and external reports share the same definitions — reconciliation is built in, not bolted on.</p></div>
+    <div class="card"><div class="card-icon">🔄</div><h4>Change Once, Update Everywhere</h4><p>When a metric definition evolves (e.g., CECL adoption), update the semantic layer once and every consumer reflects it.</p></div>
   </div>
 
   <h3 style="margin-top:32px;">Before &amp; After Comparison</h3>
   <table class="cmp-table">
-    <tr><th style="width:28%;">Area</th><th>Before</th><th>After</th></tr>
-    <tr>
-      <td><strong>Revenue definition</strong></td>
-      <td class="bad">Different per team & tool</td>
-      <td class="good">✓ One authoritative formula</td>
-    </tr>
-    <tr>
-      <td><strong>AI-generated reports</strong></td>
-      <td class="bad">Often wrong or inconsistent</td>
-      <td class="good">✓ Accurate by design</td>
-    </tr>
-    <tr>
-      <td><strong>New report request</strong></td>
-      <td class="bad">Data team ticket — days</td>
-      <td class="good">✓ Self-service — minutes</td>
-    </tr>
-    <tr>
-      <td><strong>Dashboard vs. Finance</strong></td>
-      <td class="bad">Numbers rarely match</td>
-      <td class="good">✓ Always consistent</td>
-    </tr>
-    <tr>
-      <td><strong>Onboarding new staff</strong></td>
-      <td class="bad">Tribal knowledge, buried docs</td>
-      <td class="good">✓ Browse the metric catalog</td>
-    </tr>
-    <tr>
-      <td><strong>Metric definition changes</strong></td>
-      <td class="bad">Update 12 dashboards manually</td>
-      <td class="good">✓ Update once, reflected everywhere</td>
-    </tr>
+    <tr><th style="width:30%;">Area</th><th>Before (Silos)</th><th>After (Mesh + Semantic Layer)</th></tr>
+    <tr><td><strong>Data ownership</strong></td><td class="bad">Central IT owns everything, becomes bottleneck</td><td class="good">✓ Each domain owns and publishes its data</td></tr>
+    <tr><td><strong>"Exposure" definition</strong></td><td class="bad">Different per division and report</td><td class="good">✓ One authoritative formula, bank-wide</td></tr>
+    <tr><td><strong>AI-generated reports</strong></td><td class="bad">Often wrong — guesses at joins and filters</td><td class="good">✓ Accurate and auditable by design</td></tr>
+    <tr><td><strong>Cross-domain questions</strong></td><td class="bad">Weeks of manual data stitching</td><td class="good">✓ Automatic — semantic layer orchestrates</td></tr>
+    <tr><td><strong>Board vs. regulatory numbers</strong></td><td class="bad">Rarely match, reconciliation required</td><td class="good">✓ Same source, always consistent</td></tr>
+    <tr><td><strong>New metric request</strong></td><td class="bad">IT ticket → weeks of development</td><td class="good">✓ Domain adds to catalog → available in days</td></tr>
+    <tr><td><strong>Onboarding new staff</strong></td><td class="bad">Tribal knowledge, buried spreadsheets</td><td class="good">✓ Browse the enterprise metric catalog</td></tr>
   </table>
 </div>
+
 </div>
 
 <div style="text-align:center;padding:40px 20px;color:var(--text-dim);font-size:.78rem;border-top:1px solid var(--border);">
-  Semantic Layer Guide — ShopWave (fictional example) — For business education purposes
+  Semantic Layer &amp; Data Mesh Guide — Meridian Bank (fictional example) — For business education purposes
 </div>
 
 <script>
-// Tab navigation
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -543,18 +687,15 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
   });
 });
-
-// Scenario toggle
 document.querySelectorAll('.s-btn').forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelectorAll('.s-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
+    const wrap = btn.closest('.scenario-wrap');
+    wrap.querySelectorAll('.s-btn').forEach(b => b.classList.remove('active'));
+    wrap.querySelectorAll('.scenario').forEach(s => s.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById(btn.dataset.s).classList.add('active');
   });
 });
-
-// Accordions
 document.querySelectorAll('.acc-header').forEach(h => {
   h.addEventListener('click', () => h.parentElement.classList.toggle('open'));
 });
